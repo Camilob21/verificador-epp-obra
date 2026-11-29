@@ -1,7 +1,7 @@
 # Registro de uso de IA: firmware ESP32-C6 y protocolo
 
 **Herramienta:** Claude (Anthropic), modelo Claude Opus 5.5, sesión del 23 de noviembre de 2026.
-**Qué generó la IA:** `common/protocolo/` (biblioteca y pruebas), `firmware/esp32c6/` (firmware, Kconfig, sdkconfig, simulador `tools/sim_jetson.py`) y los documentos `docs/protocolo_uart.md`, `docs/firmware_*.md` y este registro.
+**Qué generó la IA:** `common/protocolo/` (biblioteca y pruebas), `firmware/esp32c6/` (firmware, Kconfig, sdkconfig, simulador `tools/sim_jetson.py`) y los documentos `docs/protocolo_uart.md`, `firmware/esp32c6/docs/` y este registro.
 **Qué decidieron los estudiantes:** requisitos, arquitectura general, formato inicial de la trama, elección de placa y componentes. *(Completen ustedes.)*
 
 ## 1. Lo que la IA verificó en su propio entorno (sin hardware)

@@ -1,0 +1,10 @@
+clase,AP50,detectada_correctamente,confundida_con_la_prenda,no_detectada
+person,0.942,0.95,,0.03
+helmet,0.862,0.85,,0.12
+no_helmet,0.655,0.66,0.07,0.24
+vest,0.932,0.92,,0.05
+no_vest,0.715,0.67,0.08,0.18
+goggles,0.947,0.96,,0.04
+no_goggle,0.467,0.61,0.07,0.32
+gloves,0.830,0.86,,0.12
+no_gloves,0.677,0.68,0.05,0.24

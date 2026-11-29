@@ -1,0 +1,26 @@
+# Documentación
+
+## Entregables
+
+| Documento | Contenido |
+|---|---|
+| [`descripcion.md`](descripcion.md) | Qué es el sistema, cómo se usa, arquitectura de hardware y software, limitaciones y mejoras futuras |
+| [`requerimientos.md`](requerimientos.md) | Requisitos funcionales y no funcionales, con criterio de aceptación y las pruebas que los verifican |
+| [`matriz_verificacion.md`](matriz_verificacion.md) | 41 pruebas unitarias, de integración y de aceptación, incluidas bring-up y factory reset |
+| [`roles.md`](roles.md) | Roles, actividades y aportes de cada integrante |
+| [`declaracion_ia.md`](declaracion_ia.md) | Uso de inteligencia artificial: momentos, mecanismos, propósitos y cómo se verificó |
+| [`manual_usuario.md`](manual_usuario.md) | Manual para usuarios no expertos: instalación, puesta en marcha, luces y factory reset |
+
+## Referencia técnica
+
+| Documento | Contenido |
+|---|---|
+| [`protocolo_uart.md`](protocolo_uart.md) | Protocolo entre la Jetson y el ESP32: tramas, mensajes, tiempos y fail-safe |
+| [`licencias.md`](licencias.md) | Licencias del dataset, de Ultralytics y del código |
+| [`../modelo/README.md`](../modelo/README.md) | Dataset, entrenamiento y resultados del modelo |
+| [`../sistema/README.md`](../sistema/README.md) | Bring-up técnico, factory reset, reloj y servicios |
+| [`../firmware/esp32c6/docs/`](../firmware/esp32c6/docs/) | Guía paso a paso del firmware, su matriz de pruebas y su registro de IA |
+
+## Histórico
+
+[`desarrollo/`](desarrollo/) guarda cómo se creó el repositorio al inicio del proyecto. Ya no describe el estado actual.

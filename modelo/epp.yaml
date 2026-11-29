@@ -1,6 +1,9 @@
-# PLANTILLA: la ruta exacta del dataset real NO se conoce.
-# Comprobar con los labels reales antes de usar para entrenar.
-path: ./dataset_NO_SUBIR
+# Dataset con el que se entrenó el modelo desplegado (base_yolov8n_640).
+# Es la copia del epp.yaml que genera el notebook de entrenamiento al reetiquetar
+# Construction-PPE (Ultralytics, CC BY 4.0) a estas 9 clases, por nombre.
+# El dataset no se sube al repositorio: el notebook lo descarga y arma en /content/epp-dataset.
+# No hay partición de prueba: solo entrenamiento y validación.
+path: /content/epp-dataset
 train: images/train
 val: images/val
 names:

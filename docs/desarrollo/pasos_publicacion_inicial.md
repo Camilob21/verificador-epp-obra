@@ -1,5 +1,7 @@
 # Publicación inicial del repositorio — Ubuntu en WSL (Windows)
 
+> **Documento histórico:** describe cómo se creó el repositorio al inicio del proyecto (20-nov-2026). Se conserva como registro; ya no describe el estado actual.
+
 Esta guía describe acciones **a ejecutar manualmente** en el Ubuntu instalado mediante WSL. La herramienta que generó la estructura no publicó el repositorio ni instaló programas en tu equipo. Antes de usar el código, revisar los archivos y los permisos.
 
 **Por qué WSL:** Git, GCC y CMake se ejecutan en Linux; evita mezclar compilación Linux con directorios de Windows. Conserva el proyecto en `~/verificador-epp-obra`, no bajo `/mnt/c`.

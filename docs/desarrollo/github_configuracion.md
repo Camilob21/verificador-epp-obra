@@ -1,5 +1,7 @@
 # Configuración GitHub (a realizar por el dueño de la cuenta)
 
+> **Documento histórico:** describe cómo se creó el repositorio al inicio del proyecto (20-nov-2026). Se conserva como registro; ya no describe el estado actual.
+
 ## Visibilidad / protección
 
 **Inicio recomendado: privado** para revisar licencias y archivos. GitHub Free no ofrece protección exigible de rama en repositorios privados (ver documentación GitHub actual); con `public` en Free o plan de pago elegible sí puede habilitarse. Mientras no haya protección efectiva, la revisión de PR es una **convención**, no una barrera técnica. No hacer público sin acuerdo de licencias.

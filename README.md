@@ -1,101 +1,71 @@
 # Verificador de EPP para control de acceso a obra
 
-**Proyecto académico** de Ingeniería Electrónica, Universidad Nacional de Colombia, sede Manizales. **Entrega prevista: 1 de diciembre de 2026.**
+Prototipo que revisa con una cámara que la persona que va a entrar a una obra lleve **casco y chaleco reflectivo**, y lo indica con un semáforo de LEDs: **verde** si cumple, **rojo** si no. Funciona solo, sin computador externo, y se supervisa desde un panel web.
 
-Prototipo que comprueba, mediante cámara y un detector YOLO, la presencia de **casco y chaleco reflectivo** en una persona situada ante una marca de inspección. Gafas y guantes: **fase opcional no validada**. El prototipo **no es un sistema certificado de seguridad** ni sustituye una inspección humana.
+Proyecto académico de Ingeniería Electrónica, Universidad Nacional de Colombia, sede Manizales, para los cursos **Linux Embebido** y **Tópicos Avanzados de Visión Artificial** (entrega: 1 de diciembre de 2026). No es un sistema de seguridad certificado ni reemplaza la revisión de un supervisor: ante cualquier duda o falla, da rojo.
 
-## Arquitectura prevista (no implica funcionalidad integrada)
+## Cómo funciona
+
+1. La persona acerca la **mano al sensor ultrasónico** (a menos de 40 cm).
+2. Durante **10 s** el amarillo parpadea y el panel muestra la cámara con una cuenta regresiva, mientras la persona se ubica a unos 2 m con la cabeza y el torso a la vista.
+3. El equipo **verifica** (amarillo fijo) y decide con varios cuadros, no con uno solo.
+4. Muestra **verde o rojo** durante 5 s, guarda el evento con su foto y vuelve a reposo.
+
+Además: asistente de **puesta en marcha** (un equipo nuevo no controla el acceso hasta que el instalador lo confirma), **factory reset** con un botón sostenido 5 s, **fail-safe** (sin latido de la Jetson durante 800 ms, el microcontrolador se pone en rojo solo) y **arranque autónomo** con recuperación del reloj sin pila de RTC.
 
 ```text
-Webcam USB (YUYV) ──USB──> Jetson Nano 4 GB
-                              │ daemon C++17
-                              │ V4L2 → RGB/letterbox → TensorRT YOLO → NMS
-                              │ decisión multicuadro → estados → SQLite/API
-                              ├── HTTP local ──> nginx ──> Dashboard JS/HTML/CSS
-                              └── UART 3,3 V + CRC/latido ──> ESP32-C6
-                                                            │ semáforo LED
-Sensor ultrasónico ─────────────────────────────────────────────────>│
-Botón factory reset ─────────────────────────────────────────>│
+Cámara USB ──► Jetson Nano ─────────────────────────────── UART (latido 200 ms, CRC16) ──► ESP32-C6
+               epp-daemon (C++17)                                                         firmware (C, ESP-IDF)
+               captura V4L2 → YOLOv8n TensorRT FP16 → decisión → SQLite + API             enlace y fail-safe
+               nginx ──► panel web (solo lectura)                                         semáforo LED ◄─ sensor HC-SR04 + botón
 ```
 
-**Política:** ninguna salida autoriza el acceso por defecto; pérdida de comunicación o incertidumbre deben producir rojo. La implementación y verificación integral de este comportamiento están pendientes.
+## Estado
 
-## Hardware identificado
+| | |
+|---|---|
+| Rendimiento | 17,8–19,6 cuadros/s en la Jetson Nano, unos 43 ms por inferencia |
+| Modelo | YOLOv8n, AP50 casco 0,862 y chaleco 0,932 (validación) |
+| Pruebas | 123 pruebas automáticas del daemon (GoogleTest), 19 del protocolo (Unity), Valgrind sin errores ni fugas |
+| Verificación | 41 pruebas en la [matriz](docs/matriz_verificacion.md): 36 pasan, 2 pendientes, 3 no aplican |
 
-- NVIDIA Jetson Nano Developer Kit **4 GB A02**, JetPack 4.6.1, L4T 32.7.1, Ubuntu 18.04, TensorRT 8.2.
-- Webcam USB NGS XPRESSCAM300 UVC (1903:8b28), YUYV 640 × 480, enfoque manual.
-- ESP32-C6, semáforo LED (rojo, amarillo, verde), sensor ultrasónico HC-SR04 y pulsador de factory reset (conexiones en `firmware/esp32c6/README.md`).
-- MicroSD 32 GB; fuente Jetson 5 V / 3 A por jack con jumper J48 (según pruebas reportadas por el equipo).
+## Estructura del repositorio
 
-## Compilar el daemon
+| Carpeta | Qué hay | Lenguaje |
+|---|---|---|
+| [`daemon/`](daemon/) | Programa principal de la Jetson: cámara, inferencia, decisión, registro, API e instrumentación | C++17 |
+| [`firmware/esp32c6/`](firmware/esp32c6/) | Firmware del microcontrolador: semáforo, sensor, botón, enlace y fail-safe | C (ESP-IDF) |
+| [`common/protocolo/`](common/protocolo/) | Biblioteca de tramas UART compartida por la Jetson y el ESP32 | C99 |
+| [`dashboard/`](dashboard/) | Panel web servido por nginx | HTML, CSS, JavaScript |
+| [`sistema/`](sistema/) | Instalador (bring-up), factory reset, reloj, servicios systemd y configuración | Bash, systemd |
+| [`modelo/`](modelo/) | Dataset, entrenamiento y resultados del modelo de visión | Python (Colab) |
+| [`docs/`](docs/) | Descripción, requerimientos, matriz de verificación, manual de usuario, roles y declaración de IA | Markdown |
+| [`evidencias/`](evidencias/) | Salidas de Valgrind, strace y otras pruebas | Texto |
 
-El daemon tiene tres partes (ver `daemon/CMakeLists.txt`):
+## Empezar
 
-- **`epp_core`** (`daemon/src/core`, C++17 puro): preprocesamiento YUYV→RGB→tensor, decodificación YOLOv8 + NMS, decisión con varios cuadros, máquina de estados, configuración (`epp.conf`), enlace con el ESP32 (latido, órdenes con ACK, eventos) e imágenes PPM de evidencia. Compila y se prueba en cualquier PC.
-- **`protocolo`** (`common/protocolo`, C99): la misma biblioteca de tramas que usa el firmware del ESP32.
-- **`epp_plataforma`** (`daemon/src/platform`): captura V4L2 de la webcam y puerto serie POSIX; solo necesitan cabeceras del kernel, así que también se compilan en la CI.
-- **`epp-daemon`** (`main.cpp` + `inferencia_tensorrt.cpp`): **solo se compila si CMake encuentra CUDA y TensorRT**, es decir, en la Jetson.
+- **Usar el equipo:** [manual de usuario](docs/manual_usuario.md).
+- **Instalar en una Jetson nueva (bring-up):** [`sistema/README.md`](sistema/README.md), un solo comando: `sudo bash sistema/scripts/instalar_jetson.sh`.
+- **Compilar y probar en un PC:** [`daemon/README.md`](daemon/README.md).
+- **Flashear el ESP32-C6:** [`firmware/esp32c6/README.md`](firmware/esp32c6/README.md).
+- **Entender el protocolo:** [`docs/protocolo_uart.md`](docs/protocolo_uart.md).
 
-### En un PC Linux (sin GPU): núcleo + pruebas
+## Documentos de entrega
 
-Instalar compilador C/C++17, CMake **3.10 o superior** y Google Test del sistema (Debian/Ubuntu: `sudo apt install build-essential cmake libgtest-dev libsqlite3-dev`; Fedora: `sudo dnf install gcc-c++ cmake gtest-devel sqlite-devel`).
+| Entregable | Documento |
+|---|---|
+| Descripción del sistema y arquitectura | [`docs/descripcion.md`](docs/descripcion.md) |
+| Análisis de requerimientos | [`docs/requerimientos.md`](docs/requerimientos.md) |
+| Matriz de verificación | [`docs/matriz_verificacion.md`](docs/matriz_verificacion.md) |
+| Roles, actividades y aportes | [`docs/roles.md`](docs/roles.md) |
+| Declaración de uso de IA | [`docs/declaracion_ia.md`](docs/declaracion_ia.md) |
+| Resultados del modelo | [`modelo/README.md`](modelo/README.md) |
+| Manual de usuario | [`docs/manual_usuario.md`](docs/manual_usuario.md) |
 
-```bash
-cmake -S daemon -B daemon/build -DBUILD_TESTING=ON
-cmake --build daemon/build -j2
-ctest --test-dir daemon/build --output-on-failure
-```
+## Equipo
 
-En un PC es normal el mensaje `TensorRT/CUDA no encontrados: epp-daemon se omite`.
+Sebastián Rodríguez López · Rafael Ricardo Choperena · William Camilo Obando · Mateo Duque Gaviria. Ver [roles](docs/roles.md).
 
-### En la Jetson Nano (JetPack 4.6.1)
+## Licencias
 
-Requiere `sudo apt install libsqlite3-dev`. CMake 3.10 (el de Ubuntu 18.04) **no acepta `-S` ni `-B`**: se configura desde la carpeta `build`.
-
-```bash
-mkdir -p daemon/build
-cd daemon/build
-cmake .. -DBUILD_TESTING=OFF
-make -j4
-```
-
-Debe aparecer `TensorRT y CUDA encontrados: se compila epp-daemon`. El motor se genera **en la Jetson** a partir del ONNX (entrada 480×640) con `trtexec --onnx=best.onnx --saveEngine=yolov8n_480x640_fp16.engine --fp16`; no es portable entre versiones de TensorRT y no se sube al repositorio.
-
-```bash
-./epp-daemon -c ../../sistema/epp.conf.example          # cámara + ESP32, Ctrl+C para terminar
-./epp-daemon -c ../../sistema/epp.conf.example -n 600   # termina tras 600 cuadros
-./epp-daemon -c ../../sistema/epp.conf.example -i imagen.ppm   # una imagen PPM 640x480
-```
-
-El daemon guarda cada decisión en SQLite (`db` en `epp.conf`) y expone una API local de solo lectura en `127.0.0.1:8081` (`/api/estado`, `/api/eventos`, `/api/sistema`, `/api/config`); el dashboard (`dashboard/`, servido por nginx) la consulta. Umbrales, tiempos y dispositivos se leen de **`epp.conf`** (ejemplo comentado en `sistema/epp.conf.example`): se cambian sin recompilar. Con `uart =` vacío funciona sin ESP32 y las luces solo aparecen en la consola. Para dejarlo como servicio que arranca solo, ver `sistema/README.md`.
-
-Cada decisión guarda una imagen `resultado_NN_<verde|rojo>.ppm`, que puede mostrar personas y por eso está excluida en `.gitignore`.
-
-## ESP32-C6: compilar y flashear (ESP-IDF)
-
-Firmware completo en `firmware/esp32c6/` (semáforo, sensor ultrasónico, botón de factory reset, latido con fail-safe y telemetría), compilado y verificado con **ESP-IDF v5.5.6**. Pines, conexiones y pasos: `firmware/esp32c6/README.md` y `docs/firmware_guia_paso_a_paso.md`. Protocolo: `docs/protocolo_uart.md`. Para probarlo sin la Jetson está `firmware/esp32c6/tools/sim_jetson.py`.
-
-Pruebas del protocolo en un PC (18 pruebas Unity):
-
-```bash
-cmake -S common/protocolo -B build-proto && cmake --build build-proto && ctest --test-dir build-proto --output-on-failure
-```
-
-## Datos y modelos
-
-Dataset: **[Construction-PPE de Ultralytics](https://docs.ultralytics.com/datasets/detect/construction-ppe)**, creador **Ultralytics**, licencia de imágenes/anotaciones **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Adaptación académica de las etiquetas de 12 a 9 clases por nombre; revisar versión exacta de los archivos utilizados en Colab. Véase `modelo/README.md`. Reetiquetado a nueve clases por **nombre**, no por ID. El dataset y las imágenes de personas **no** se suben. Los pesos `.pt`, `.onnx` y los motores TensorRT **no** se suben como Git ordinario.
-
-Entrenamiento reportado (no recalculado aquí): YOLO26n mAP50 0,767 y YOLOv8n mAP50 0,782. **No está confirmada** la conversión ni inferencia sobre Jetson. El notebook, scripts originales y CSV completos se deben incorporar desde los archivos reales del equipo; las plantillas indican explícitamente lo que falta.
-
-## Estado al 20-11-2026
-
-- Arquitectura, caracterización de la cámara y entrenamiento: reportados como hechos.
-- MicroSD regrabándose; TensorRT y cámara en Jetson: aún por verificar.
-- Daemon: arranque + lógica mínima testeable, sin integración real.
-- Firmware: hello world + componente CRC, sin actuadores.
-- Dashboard: página estática de muestra; API/no nginx en producción.
-- UART, estados completos, alarma, autorización, reset, instrumentación y carcasa: **pendientes**.
-
-## Organización y contribución
-
-Ver `CONTRIBUTING.md`, `docs/roles.md`, `docs/matriz_verificacion.md` y `docs/declaracion_ia.md`. **Licencia del repositorio pendiente de acuerdo del equipo**: consultar `docs/licencias.md` antes de elegirla o hacer público el código/modelo.
+Dataset [Construction-PPE de Ultralytics](https://docs.ultralytics.com/datasets/detect/construction-ppe) (CC BY 4.0). El entrenamiento usa Ultralytics (AGPL-3.0). La licencia del código está pendiente de acuerdo del equipo: ver [`docs/licencias.md`](docs/licencias.md). No se suben al repositorio el dataset, imágenes de personas, pesos ni motores TensorRT.

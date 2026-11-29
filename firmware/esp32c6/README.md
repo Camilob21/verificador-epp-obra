@@ -2,11 +2,12 @@
 
 > **Prototipo final:** no se montan el relé ni el buzzer; la autorización se indica con el LED verde. El firmware los conserva (relé en GPIO19, buzzer en GPIO20) como **mejora futura**, por eso esta documentación técnica los sigue describiendo. Las secciones y pruebas de relé y buzzer no aplican al prototipo.
 
-Firmware en C con ESP-IDF para la **ESP32-C6-DevKitC-1**. Maneja el semáforo (LEDs rojo, amarillo y verde), el buzzer, el relé, el sensor PIR y el botón de factory reset. Se comunica con la Jetson Nano por UART, con tramas protegidas por CRC, y tiene un fail-safe por latido.
+Firmware en C con ESP-IDF para la **ESP32-C6-DevKitC-1**. Maneja el semáforo (LEDs rojo, amarillo y verde), el sensor ultrasónico HC-SR04 y el botón de factory reset; conserva el control del relé y del buzzer para una versión futura. Se comunica con la Jetson Nano por UART, con tramas protegidas por CRC, y tiene un fail-safe por latido.
 
 - Protocolo: [`../../docs/protocolo_uart.md`](../../docs/protocolo_uart.md), código en [`../../common/protocolo/`](../../common/protocolo/)
-- Guía paso a paso (bring-up): [`../../docs/firmware_guia_paso_a_paso.md`](../../docs/firmware_guia_paso_a_paso.md)
-- Matriz de verificación: [`../../docs/firmware_matriz_pruebas.md`](../../docs/firmware_matriz_pruebas.md)
+- Guía paso a paso (bring-up del firmware): [`docs/guia_paso_a_paso.md`](docs/guia_paso_a_paso.md)
+- Matriz de pruebas del firmware: [`docs/matriz_pruebas.md`](docs/matriz_pruebas.md)
+- Registro de uso de IA en el firmware: [`docs/registro_ia.md`](docs/registro_ia.md)
 
 **Versión de ESP-IDF:** v5.5.6. Con esa versión se compiló y verificó este código, tanto en la variante UART1 como en la variante de prueba por USB.
 
@@ -120,7 +121,7 @@ Por eso no se usa para detectar el cuerpo a la distancia de la cámara (1,5–2 
 
 > ⚠️ **ECHO entrega 5 V y ningún pin del ESP32-C6 los tolera: el divisor es obligatorio.** Con 1 kΩ arriba y 2 kΩ abajo, 5 V × 2/3 ≈ 3,3 V. Sirve cualquier par con relación 1:2 (2,2 kΩ / 4,7 kΩ, 10 kΩ / 20 kΩ). **No use dos resistencias iguales:** darían 2,5 V, justo en el límite de lo que el ESP32 reconoce como "alto". Antes de conectar GPIO18, mida con el multímetro el punto medio del divisor con un objeto a 10 cm del sensor: debe dar pulsos por debajo de 3,6 V.
 
-El firmware dispara cada 60 ms, mide el ancho del eco con una interrupción, toma la mediana de las últimas 10 mediciones (bastan 2 válidas) y aplica histéresis: 200 ms en rango para "presencia" y 1,5 s fuera de rango para "ausencia". El daemon toma la presencia como disparo: pasa a "esperando persona" y espera hasta 20 s a que se pare en la marca, aunque la mano ya se haya retirado. La presencia viaja en el mismo `EVENTO_PIR` de siempre y la distancia en `EVENTO_DISTANCIA` (0x85), que el dashboard muestra en metros.
+El firmware dispara cada 60 ms, mide el ancho del eco con una interrupción, toma la mediana de las últimas 10 mediciones (bastan 2 válidas) y aplica histéresis: 200 ms en rango para "presencia" y 1,5 s fuera de rango para "ausencia". El daemon toma la presencia como disparo: arranca una cuenta regresiva de 10 s para que la persona se ubique frente a la cámara, aunque la mano ya se haya retirado, y luego verifica. La presencia viaja en el mismo `EVENTO_PIR` de siempre y la distancia en `EVENTO_DISTANCIA` (0x85), que el dashboard muestra en metros.
 
 ### 2.5 bis Sensor PIR (HC-SR501, opción alternativa)
 
