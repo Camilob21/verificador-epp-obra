@@ -27,7 +27,8 @@ Cámara USB ──► Jetson Nano ───────────────�
 | Rendimiento | 17,8–19,6 cuadros/s en la Jetson Nano, unos 43 ms por inferencia |
 | Modelo | YOLOv8n, AP50 casco 0,862 y chaleco 0,932 (validación) |
 | Pruebas | 123 pruebas automáticas del daemon (GoogleTest), 19 del protocolo (Unity), Valgrind sin errores ni fugas |
-| Verificación | 41 pruebas en la [matriz](docs/matriz_verificacion.md): 36 pasan, 2 pendientes, 3 no aplican |
+| Verificación | 41 pruebas en la [matriz](docs/matriz_verificacion.md): 38 pasan y 3 no aplican (relé, buzzer y SystemTap) |
+| Prueba real | Con casco y chaleco reales: 4 de 4 verdes con ambas prendas en el 100 % de los cuadros; ningún verde con una prenda dudosa |
 
 ## Estructura del repositorio
 
@@ -54,6 +55,8 @@ Cámara USB ──► Jetson Nano ───────────────�
 
 | Entregable | Documento |
 |---|---|
+| **Informe completo (PDF)** | [`docs/informe.pdf`](docs/informe.pdf) |
+| **Matriz de verificación (Excel)** | [`docs/matriz_verificacion.xlsx`](docs/matriz_verificacion.xlsx) |
 | Descripción del sistema y arquitectura | [`docs/descripcion.md`](docs/descripcion.md) |
 | Análisis de requerimientos | [`docs/requerimientos.md`](docs/requerimientos.md) |
 | Matriz de verificación | [`docs/matriz_verificacion.md`](docs/matriz_verificacion.md) |

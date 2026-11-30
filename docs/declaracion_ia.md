@@ -7,8 +7,8 @@ El grupo usó asistentes de IA de forma intensiva para diseñar, programar, depu
 - **Claude (Anthropic), en claude.ai**, con un espacio de trabajo Linux donde el asistente compilaba y probaba el código antes de entregarlo. El código llegó al repositorio como parches que el estudiante revisó y aplicó con `git am`; esos commits llevan la línea `Co-Authored-By: Claude`.
 - **ChatGPT (OpenAI)** generó la estructura inicial del repositorio el 20-nov-2026 (ver [`desarrollo/pasos_publicacion_inicial.md`](desarrollo/pasos_publicacion_inicial.md)).
 - El firmware tiene su propio registro en [`../firmware/esp32c6/docs/registro_ia.md`](../firmware/esp32c6/docs/registro_ia.md).
-- Otros asistentes que usaron los integrantes: por completar (cada uno indica cuál y para qué).
-- Los chats completos se anexan al informe (cada integrante exporta los suyos).
+- Los cuatro integrantes usaron Claude para consultas, explicación de conceptos y revisión de su parte del trabajo.
+- Los chats no se anexan; el uso queda documentado en esta declaración, en los commits marcados con `Co-Authored-By: Claude` y en el registro de IA del firmware.
 
 ## En qué momentos y para qué
 

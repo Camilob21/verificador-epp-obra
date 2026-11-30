@@ -4,6 +4,8 @@
 
 | Documento | Contenido |
 |---|---|
+| [`informe.pdf`](informe.pdf) | **Informe completo** en un solo archivo: descripción, arquitectura, requerimientos, verificación, resultados del modelo, roles, declaración de IA y mejoras futuras |
+| [`matriz_verificacion.xlsx`](matriz_verificacion.xlsx) | Matriz de verificación en hoja de cálculo: las 41 pruebas con procedimiento, evidencia, quién implementó, quién verificó y fecha |
 | [`descripcion.md`](descripcion.md) | Qué es el sistema, cómo se usa, arquitectura de hardware y software, limitaciones y mejoras futuras |
 | [`requerimientos.md`](requerimientos.md) | Requisitos funcionales y no funcionales, con criterio de aceptación y las pruebas que los verifican |
 | [`matriz_verificacion.md`](matriz_verificacion.md) | 41 pruebas unitarias, de integración y de aceptación, incluidas bring-up y factory reset |

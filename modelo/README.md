@@ -81,7 +81,7 @@ Las cifras globales de esta validación final difieren un poco de las del regist
 AP50 sale de la curva precisión-recall de cada clase; "detectada correctamente" es la diagonal de la matriz de confusión normalizada. Los valores están en [`resultados/`](resultados/).
 
 **Lectura:**
-- Las cifras son de **validación**, el mismo conjunto con el que se eligió `best.pt`: son algo optimistas. La prueba con EPP real en el equipo es la evaluación con datos que el modelo nunca vio.
+- Las cifras son de **validación**, el mismo conjunto con el que se eligió `best.pt`: son algo optimistas. La prueba con EPP real en el equipo (30-nov-2026) es la evaluación con datos que el modelo nunca vio: en 15 intentos con luz controlada, los 4 verdes llegaron con casco y chaleco detectados en el 100 % de los cuadros y los 11 rojos tuvieron la prenda faltante por debajo del 60 % exigido.
 - Casco y chaleco se detectan bien. Lo débil es detectar la **ausencia** de una prenda, que es menos distintiva que la prenda.
 - El error peligroso para un control de acceso es el **falso verde** (ver la prenda donde no está): 7–8 %. Por eso el daemon no decide con un cuadro, sino con una ventana de 1,5 s, y ante la duda da rojo.
 - Las gafas se detectan bien (0,947) pero su ausencia no (0,467): por eso no se exigen.
