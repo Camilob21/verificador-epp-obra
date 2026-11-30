@@ -1,0 +1,3 @@
+# CONFIG_KPROBES is not set
+# CONFIG_UPROBES is not set
+CONFIG_HAVE_KPROBES=y

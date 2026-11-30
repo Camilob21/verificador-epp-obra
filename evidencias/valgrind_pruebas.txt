@@ -1,0 +1,325 @@
+==46600== Memcheck, a memory error detector
+==46600== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==46600== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==46600== Command: ./epp_tests
+==46600== 
+[==========] Running 123 tests from 20 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from PersonaPrincipal
+[ RUN      ] PersonaPrincipal.EligeLaDeMayorAreaSobreElUmbral
+[       OK ] PersonaPrincipal.EligeLaDeMayorAreaSobreElUmbral (16 ms)
+[ RUN      ] PersonaPrincipal.SinPersonaDevuelveNulo
+[       OK ] PersonaPrincipal.SinPersonaDevuelveNulo (2 ms)
+[----------] 2 tests from PersonaPrincipal (22 ms total)
+
+[----------] 6 tests from ZonaDeLaPersona
+[ RUN      ] ZonaDeLaPersona.CascoEnLaCabezaCuenta
+[       OK ] ZonaDeLaPersona.CascoEnLaCabezaCuenta (4 ms)
+[ RUN      ] ZonaDeLaPersona.CascoFueraDeLaPersonaNoCuenta
+[       OK ] ZonaDeLaPersona.CascoFueraDeLaPersonaNoCuenta (1 ms)
+[ RUN      ] ZonaDeLaPersona.CascoEnLaCinturaNoCuenta
+[       OK ] ZonaDeLaPersona.CascoEnLaCinturaNoCuenta (1 ms)
+[ RUN      ] ZonaDeLaPersona.CascoBajoElUmbralNoCuenta
+[       OK ] ZonaDeLaPersona.CascoBajoElUmbralNoCuenta (1 ms)
+[ RUN      ] ZonaDeLaPersona.ChalecoEnElTorsoCuenta
+[       OK ] ZonaDeLaPersona.ChalecoEnElTorsoCuenta (3 ms)
+[ RUN      ] ZonaDeLaPersona.ChalecoFueraDeLaPersonaNoCuenta
+[       OK ] ZonaDeLaPersona.ChalecoFueraDeLaPersonaNoCuenta (1 ms)
+[----------] 6 tests from ZonaDeLaPersona (14 ms total)
+
+[----------] 7 tests from Decisor
+[ RUN      ] Decisor.ConCascoYChalecoEnTodosLosCuadrosCumple
+[       OK ] Decisor.ConCascoYChalecoEnTodosLosCuadrosCumple (5 ms)
+[ RUN      ] Decisor.SinPrendasFaltanAmbas
+[       OK ] Decisor.SinPrendasFaltanAmbas (3 ms)
+[ RUN      ] Decisor.CascoEnMenosDelSesentaPorCientoCuentaComoFalta
+[       OK ] Decisor.CascoEnMenosDelSesentaPorCientoCuentaComoFalta (8 ms)
+[ RUN      ] Decisor.FalsosPositivosAisladosNoDanVerde
+[       OK ] Decisor.FalsosPositivosAisladosNoDanVerde (2 ms)
+[ RUN      ] Decisor.PocosCuadrosConPersonaNoDecide
+[       OK ] Decisor.PocosCuadrosConPersonaNoDecide (4 ms)
+[ RUN      ] Decisor.ChalecoNoExigidoSeIgnora
+[       OK ] Decisor.ChalecoNoExigidoSeIgnora (2 ms)
+[ RUN      ] Decisor.ReiniciarBorraLoAcumulado
+[       OK ] Decisor.ReiniciarBorraLoAcumulado (2 ms)
+[----------] 7 tests from Decisor (30 ms total)
+
+[----------] 17 tests from Maquina
+[ RUN      ] Maquina.SinPirPasaDeReposoAEsperarPersona
+[       OK ] Maquina.SinPirPasaDeReposoAEsperarPersona (10 ms)
+[ RUN      ] Maquina.ConPirSeQuedaEnReposoSinPresencia
+[       OK ] Maquina.ConPirSeQuedaEnReposoSinPresencia (8 ms)
+[ RUN      ] Maquina.PersonaLejanaNoIniciaVerificacion
+[       OK ] Maquina.PersonaLejanaNoIniciaVerificacion (4 ms)
+[ RUN      ] Maquina.PersonaEnPosicionIniciaVerificacion
+[       OK ] Maquina.PersonaEnPosicionIniciaVerificacion (4 ms)
+[ RUN      ] Maquina.ConCascoYChalecoDaVerdeYActivaElRele
+[       OK ] Maquina.ConCascoYChalecoDaVerdeYActivaElRele (6 ms)
+[ RUN      ] Maquina.SinPrendasDaRojoYDiceQueFalta
+[       OK ] Maquina.SinPrendasDaRojoYDiceQueFalta (11 ms)
+[ RUN      ] Maquina.SiLaPersonaSeVaDuranteLaVerificacionDaRojo
+[       OK ] Maquina.SiLaPersonaSeVaDuranteLaVerificacionDaRojo (8 ms)
+[ RUN      ] Maquina.ElResultadoDuraYVuelveAReposo
+[       OK ] Maquina.ElResultadoDuraYVuelveAReposo (7 ms)
+[ RUN      ] Maquina.ElReleSoloSeActivaEnVerde
+[       OK ] Maquina.ElReleSoloSeActivaEnVerde (6 ms)
+[ RUN      ] Maquina.ConSensorPideAcercarLaMano
+[       OK ] Maquina.ConSensorPideAcercarLaMano (2 ms)
+[ RUN      ] Maquina.LaManoEsUnDisparoQueEsperaALaPersona
+[       OK ] Maquina.LaManoEsUnDisparoQueEsperaALaPersona (5 ms)
+[ RUN      ] Maquina.SiNadieLlegaALaMarcaVuelveAReposo
+[       OK ] Maquina.SiNadieLlegaALaMarcaVuelveAReposo (8 ms)
+[ RUN      ] Maquina.LaManoIniciaUnaCuentaRegresivaDe10s
+[       OK ] Maquina.LaManoIniciaUnaCuentaRegresivaDe10s (5 ms)
+[ RUN      ] Maquina.AlTerminarLaCuentaVerificaSinExigirEncuadre
+[       OK ] Maquina.AlTerminarLaCuentaVerificaSinExigirEncuadre (6 ms)
+[ RUN      ] Maquina.CuentaRegresivaConCascoYChalecoDaVerde
+[       OK ] Maquina.CuentaRegresivaConCascoYChalecoDaVerde (6 ms)
+[ RUN      ] Maquina.CuentaRegresivaSinNadieDaRojoNoSeVerifica
+[       OK ] Maquina.CuentaRegresivaSinNadieDaRojoNoSeVerifica (7 ms)
+[ RUN      ] Maquina.SinSensorNoHayCuentaRegresiva
+[       OK ] Maquina.SinSensorNoHayCuentaRegresiva (2 ms)
+[----------] 17 tests from Maquina (116 ms total)
+
+[----------] 6 tests from Preprocesamiento
+[ RUN      ] Preprocesamiento.NegroDeRangoLimitadoDaRgbCero
+[       OK ] Preprocesamiento.NegroDeRangoLimitadoDaRgbCero (383 ms)
+[ RUN      ] Preprocesamiento.BlancoDeRangoLimitadoDa255
+[       OK ] Preprocesamiento.BlancoDeRangoLimitadoDa255 (365 ms)
+[ RUN      ] Preprocesamiento.ValoresFueraDeRangoSeSaturanSinDesbordar
+[       OK ] Preprocesamiento.ValoresFueraDeRangoSeSaturanSinDesbordar (739 ms)
+[ RUN      ] Preprocesamiento.RojoPuroBt601
+[       OK ] Preprocesamiento.RojoPuroBt601 (357 ms)
+[ RUN      ] Preprocesamiento.TensorSinRellenoConRed480x640
+[       OK ] Preprocesamiento.TensorSinRellenoConRed480x640 (401 ms)
+[ RUN      ] Preprocesamiento.TensorConRellenoGrisEnRed640x640
+[       OK ] Preprocesamiento.TensorConRellenoGrisEnRed640x640 (439 ms)
+[----------] 6 tests from Preprocesamiento (2687 ms total)
+
+[----------] 9 tests from Posprocesamiento
+[ RUN      ] Posprocesamiento.IouDeCajasIgualesEsUnoYDeSeparadasCero
+[       OK ] Posprocesamiento.IouDeCajasIgualesEsUnoYDeSeparadasCero (4 ms)
+[ RUN      ] Posprocesamiento.SalidaVaciaNoDaDetecciones
+[       OK ] Posprocesamiento.SalidaVaciaNoDaDetecciones (6 ms)
+[ RUN      ] Posprocesamiento.ConvierteCentroYTamanoAEsquinas
+[       OK ] Posprocesamiento.ConvierteCentroYTamanoAEsquinas (22 ms)
+[ RUN      ] Posprocesamiento.EligeLaClaseDeMayorPuntaje
+[       OK ] Posprocesamiento.EligeLaClaseDeMayorPuntaje (3 ms)
+[ RUN      ] Posprocesamiento.DescartaPorDebajoDelUmbral
+[       OK ] Posprocesamiento.DescartaPorDebajoDelUmbral (2 ms)
+[ RUN      ] Posprocesamiento.RestaElRellenoDeLaRed640x640
+[       OK ] Posprocesamiento.RestaElRellenoDeLaRed640x640 (3 ms)
+[ RUN      ] Posprocesamiento.RecortaAlCuadroYDescartaCajasFuera
+[       OK ] Posprocesamiento.RecortaAlCuadroYDescartaCajasFuera (3 ms)
+[ RUN      ] Posprocesamiento.NmsSuprimeDuplicadosDeLaMismaClase
+[       OK ] Posprocesamiento.NmsSuprimeDuplicadosDeLaMismaClase (7 ms)
+[ RUN      ] Posprocesamiento.NmsNoMezclaClasesDistintas
+[       OK ] Posprocesamiento.NmsNoMezclaClasesDistintas (3 ms)
+[----------] 9 tests from Posprocesamiento (57 ms total)
+
+[----------] 4 tests from Protocolo
+[ RUN      ] Protocolo.VectorCrcConocido
+[       OK ] Protocolo.VectorCrcConocido (1 ms)
+[ RUN      ] Protocolo.LatidoIgualAlDocumento
+[       OK ] Protocolo.LatidoIgualAlDocumento (7 ms)
+[ RUN      ] Protocolo.EstadoVerdeYRojoIgualAlDocumento
+[       OK ] Protocolo.EstadoVerdeYRojoIgualAlDocumento (2 ms)
+[ RUN      ] Protocolo.ParserEntregaTramaValidaYDescartaCorrupta
+[       OK ] Protocolo.ParserEntregaTramaValidaYDescartaCorrupta (6 ms)
+[----------] 4 tests from Protocolo (18 ms total)
+
+[----------] 10 tests from Config
+[ RUN      ] Config.PorDefectoCoincideConLoMedidoEnLaPruebaB
+[       OK ] Config.PorDefectoCoincideConLoMedidoEnLaPruebaB (4 ms)
+[ RUN      ] Config.AplicaValoresValidosYComentarios
+[       OK ] Config.AplicaValoresValidosYComentarios (103 ms)
+[ RUN      ] Config.PuestaEnMarchaYFactoryReset
+[       OK ] Config.PuestaEnMarchaYFactoryReset (36 ms)
+[ RUN      ] Config.ValorInvalidoConservaElPorDefectoYAvisa
+[       OK ] Config.ValorInvalidoConservaElPorDefectoYAvisa (22 ms)
+[ RUN      ] Config.ClaveDesconocidaYLineaSinIgualSoloAvisan
+[       OK ] Config.ClaveDesconocidaYLineaSinIgualSoloAvisan (4 ms)
+[ RUN      ] Config.NumeroConBasuraAlFinalEsInvalido
+[       OK ] Config.NumeroConBasuraAlFinalEsInvalido (4 ms)
+[ RUN      ] Config.ResultadoNoPuedeDurarMasQueElLimiteDelEsp32
+[       OK ] Config.ResultadoNoPuedeDurarMasQueElLimiteDelEsp32 (10 ms)
+[ RUN      ] Config.CorrigeEsperaMenorQueLaVentana
+[       OK ] Config.CorrigeEsperaMenorQueLaVentana (4 ms)
+[ RUN      ] Config.AvisaSiNoSeExigeNingunaPrenda
+[       OK ] Config.AvisaSiNoSeExigeNingunaPrenda (5 ms)
+[ RUN      ] Config.CuentaRegresiva
+[       OK ] Config.CuentaRegresiva (5 ms)
+[----------] 10 tests from Config (203 ms total)
+
+[----------] 13 tests from Enlace
+[ RUN      ] Enlace.MapeoDeLucesAlSemaforoDelEsp32
+[       OK ] Enlace.MapeoDeLucesAlSemaforoDelEsp32 (3 ms)
+[ RUN      ] Enlace.LatidoCada200msNiMasNiMenos
+[       OK ] Enlace.LatidoCada200msNiMasNiMenos (18 ms)
+[ RUN      ] Enlace.ElLatidoSaleAntesQueElEstado
+[       OK ] Enlace.ElLatidoSaleAntesQueElEstado (4 ms)
+[ RUN      ] Enlace.AckConfirmaElEstadoYNoSeReenvia
+[       OK ] Enlace.AckConfirmaElEstadoYNoSeReenvia (9 ms)
+[ RUN      ] Enlace.AckConSeqViejoNoConfirma
+[       OK ] Enlace.AckConSeqViejoNoConfirma (3 ms)
+[ RUN      ] Enlace.SinAckReintentaConSeqNuevoYSeRindeTras10
+[       OK ] Enlace.SinAckReintentaConSeqNuevoYSeRindeTras10 (14 ms)
+[ RUN      ] Enlace.NackSinEnlaceSeReintentaPeroNackDeValorNo
+[       OK ] Enlace.NackSinEnlaceSeReintentaPeroNackDeValorNo (9 ms)
+[ RUN      ] Enlace.BotonSeConfirmaConAckDelMismoSeq
+[       OK ] Enlace.BotonSeConfirmaConAckDelMismoSeq (6 ms)
+[ RUN      ] Enlace.EventosDePirArranqueEnlaceYTelemetria
+[       OK ] Enlace.EventosDePirArranqueEnlaceYTelemetria (21 ms)
+[ RUN      ] Enlace.TrasRecuperarElEnlaceElEstadoDejaDeEstarConfirmado
+[       OK ] Enlace.TrasRecuperarElEnlaceElEstadoDejaDeEstarConfirmado (4 ms)
+[ RUN      ] Enlace.PideTelemetriaPeriodicamente
+[       OK ] Enlace.PideTelemetriaPeriodicamente (7 ms)
+[ RUN      ] Enlace.DistanciaDelUltrasonico
+[       OK ] Enlace.DistanciaDelUltrasonico (8 ms)
+[ RUN      ] Enlace.BytesBasuraNoGeneranEventos
+[       OK ] Enlace.BytesBasuraNoGeneranEventos (2 ms)
+[----------] 13 tests from Enlace (114 ms total)
+
+[----------] 3 tests from PuertoSerie
+[ RUN      ] PuertoSerie.ElLatidoLlegaIntactoPorElPuerto
+[       OK ] PuertoSerie.ElLatidoLlegaIntactoPorElPuerto (33 ms)
+[ RUN      ] PuertoSerie.LoQueEnviaElEsp32LlegaAlEnlace
+[       OK ] PuertoSerie.LoQueEnviaElEsp32LlegaAlEnlace (6 ms)
+[ RUN      ] PuertoSerie.DispositivoInexistenteLanzaError
+[       OK ] PuertoSerie.DispositivoInexistenteLanzaError (33 ms)
+[----------] 3 tests from PuertoSerie (74 ms total)
+
+[----------] 9 tests from Instrumentacion
+[ RUN      ] Instrumentacion.CpuEntreDosMuestras
+[       OK ] Instrumentacion.CpuEntreDosMuestras (9 ms)
+[ RUN      ] Instrumentacion.IowaitCuentaComoInactivo
+[       OK ] Instrumentacion.IowaitCuentaComoInactivo (2 ms)
+[ RUN      ] Instrumentacion.CpuSinAvanceEsNaN
+[       OK ] Instrumentacion.CpuSinAvanceEsNaN (1 ms)
+[ RUN      ] Instrumentacion.Meminfo
+[       OK ] Instrumentacion.Meminfo (4 ms)
+[ RUN      ] Instrumentacion.NetDev
+[       OK ] Instrumentacion.NetDev (12 ms)
+[ RUN      ] Instrumentacion.PuertosEnEscuchaTcp
+[       OK ] Instrumentacion.PuertosEnEscuchaTcp (21 ms)
+[ RUN      ] Instrumentacion.PuertosTcp6
+[       OK ] Instrumentacion.PuertosTcp6 (2 ms)
+[ RUN      ] Instrumentacion.Uptime
+[       OK ] Instrumentacion.Uptime (7 ms)
+[ RUN      ] Instrumentacion.TextoVacioNoRompe
+[       OK ] Instrumentacion.TextoVacioNoRompe (6 ms)
+[----------] 9 tests from Instrumentacion (69 ms total)
+
+[----------] 3 tests from Http
+[ RUN      ] Http.AnalizaRutaYConsulta
+[       OK ] Http.AnalizaRutaYConsulta (27 ms)
+[ RUN      ] Http.RechazaBasura
+[       OK ] Http.RechazaBasura (3 ms)
+[ RUN      ] Http.SerializaConLongitudCorrecta
+[       OK ] Http.SerializaConLongitudCorrecta (6 ms)
+[----------] 3 tests from Http (37 ms total)
+
+[----------] 1 test from Json
+[ RUN      ] Json.EscapaComillasYControl
+[       OK ] Json.EscapaComillasYControl (10 ms)
+[----------] 1 test from Json (10 ms total)
+
+[----------] 9 tests from Api
+[ RUN      ] Api.PuestaEnMarchaHoraYRestauracion
+[       OK ] Api.PuestaEnMarchaHoraYRestauracion (23 ms)
+[ RUN      ] Api.EstadoContieneLoPrincipal
+[       OK ] Api.EstadoContieneLoPrincipal (6 ms)
+[ RUN      ] Api.DistanciaEnElEstado
+[       OK ] Api.DistanciaEnElEstado (4 ms)
+[ RUN      ] Api.EventosConLimiteYSinBase
+[       OK ] Api.EventosConLimiteYSinBase (27 ms)
+[ RUN      ] Api.RutaDesconocidaYMetodoNoPermitido
+[       OK ] Api.RutaDesconocidaYMetodoNoPermitido (8 ms)
+[ RUN      ] Api.SistemaCalculaTasasDeRedYCpu
+[       OK ] Api.SistemaCalculaTasasDeRedYCpu (58 ms)
+[ RUN      ] Api.SistemaIncluyeTelemetriaDelMcu
+[       OK ] Api.SistemaIncluyeTelemetriaDelMcu (5 ms)
+[ RUN      ] Api.CamaraEnVivoDesactivadaVaciaYActiva
+[       OK ] Api.CamaraEnVivoDesactivadaVaciaYActiva (12 ms)
+[ RUN      ] Api.CuentaRegresivaEnElEstado
+[       OK ] Api.CuentaRegresivaEnElEstado (4 ms)
+[----------] 9 tests from Api (151 ms total)
+
+[----------] 5 tests from Registro
+[ RUN      ] Registro.GuardaYLeeEnOrdenInverso
+[       OK ] Registro.GuardaYLeeEnOrdenInverso (2747 ms)
+[ RUN      ] Registro.PersisteAlReabrir
+[       OK ] Registro.PersisteAlReabrir (16 ms)
+[ RUN      ] Registro.RechazaResultadoInvalido
+[       OK ] Registro.RechazaResultadoInvalido (16 ms)
+[ RUN      ] Registro.RutaImposibleLanzaError
+[       OK ] Registro.RutaImposibleLanzaError (5 ms)
+[ RUN      ] Registro.FechaIsoTieneZonaHoraria
+[       OK ] Registro.FechaIsoTieneZonaHoraria (41 ms)
+[----------] 5 tests from Registro (2829 ms total)
+
+[----------] 1 test from Evidencias
+[ RUN      ] Evidencias.PodaConservaLasMasRecientes
+[       OK ] Evidencias.PodaConservaLasMasRecientes (35 ms)
+[----------] 1 test from Evidencias (36 ms total)
+
+[----------] 4 tests from ServidorHttp
+[ RUN      ] ServidorHttp.RespondeYTermina
+[       OK ] ServidorHttp.RespondeYTermina (1253 ms)
+[ RUN      ] ServidorHttp.ExcepcionDelManejadorDa500
+[       OK ] ServidorHttp.ExcepcionDelManejadorDa500 (228 ms)
+[ RUN      ] ServidorHttp.PuertoOcupadoLanzaError
+[       OK ] ServidorHttp.PuertoOcupadoLanzaError (13 ms)
+[ RUN      ] ServidorHttp.DireccionInvalidaLanzaError
+[       OK ] ServidorHttp.DireccionInvalidaLanzaError (6 ms)
+[----------] 4 tests from ServidorHttp (1510 ms total)
+
+[----------] 5 tests from Jpeg
+[ RUN      ] Jpeg.EmpiezaYTerminaConLosMarcadoresCorrectos
+[       OK ] Jpeg.EmpiezaYTerminaConLosMarcadoresCorrectos (1270 ms)
+[ RUN      ] Jpeg.CabeceraSof0ConLasDimensiones
+[       OK ] Jpeg.CabeceraSof0ConLasDimensiones (13 ms)
+[ RUN      ] Jpeg.LosDatosComprimidosNoTienenMarcadoresSueltos
+[       OK ] Jpeg.LosDatosComprimidosNoTienenMarcadoresSueltos (1255 ms)
+[ RUN      ] Jpeg.MasCalidadOcupaMas
+[       OK ] Jpeg.MasCalidadOcupaMas (2337 ms)
+[ RUN      ] Jpeg.RechazaDimensionesInvalidas
+[       OK ] Jpeg.RechazaDimensionesInvalidas (4 ms)
+[----------] 5 tests from Jpeg (4881 ms total)
+
+[----------] 2 tests from Dibujo
+[ RUN      ] Dibujo.CadaClaseTieneUnColorDistinto
+[       OK ] Dibujo.CadaClaseTieneUnColorDistinto (10 ms)
+[ RUN      ] Dibujo.PintaElBordeConElColorDeLaClase
+[       OK ] Dibujo.PintaElBordeConElColorDeLaClase (6 ms)
+[----------] 2 tests from Dibujo (17 ms total)
+
+[----------] 7 tests from PuestaEnMarcha
+[ RUN      ] PuestaEnMarcha.EmpiezaIncompletaYPideAcomodarLaCamara
+[       OK ] PuestaEnMarcha.EmpiezaIncompletaYPideAcomodarLaCamara (4 ms)
+[ RUN      ] PuestaEnMarcha.ManoTresSegundosCompleta
+[       OK ] PuestaEnMarcha.ManoTresSegundosCompleta (5 ms)
+[ RUN      ] PuestaEnMarcha.RetirarLaManoReiniciaElContador
+[       OK ] PuestaEnMarcha.RetirarLaManoReiniciaElContador (4 ms)
+[ RUN      ] PuestaEnMarcha.SinEnlaceNoSePuedeConfirmar
+[       OK ] PuestaEnMarcha.SinEnlaceNoSePuedeConfirmar (2 ms)
+[ RUN      ] PuestaEnMarcha.SinCamaraNoSePuedeConfirmar
+[       OK ] PuestaEnMarcha.SinCamaraNoSePuedeConfirmar (2 ms)
+[ RUN      ] PuestaEnMarcha.LaHoraNoBloquea
+[       OK ] PuestaEnMarcha.LaHoraNoBloquea (2 ms)
+[ RUN      ] PuestaEnMarcha.CompletaEsDefinitiva
+[       OK ] PuestaEnMarcha.CompletaEsDefinitiva (2 ms)
+[----------] 7 tests from PuestaEnMarcha (24 ms total)
+
+[----------] Global test environment tear-down
+[==========] 123 tests from 20 test suites ran. (12952 ms total)
+[  PASSED  ] 123 tests.
+==46600== 
+==46600== HEAP SUMMARY:
+==46600==     in use at exit: 0 bytes in 0 blocks
+==46600==   total heap usage: 5,657 allocs, 5,657 frees, 22,856,860 bytes allocated
+==46600== 
+==46600== All heap blocks were freed -- no leaks are possible
+==46600== 
+==46600== For lists of detected and suppressed errors, rerun with: -s
+==46600== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

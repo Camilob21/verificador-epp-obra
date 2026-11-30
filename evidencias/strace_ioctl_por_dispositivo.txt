@@ -1,0 +1,6 @@
+  10258 ioctl(12<anon_inode:nvhost-57000000.gpu-fd12>
+    285 ioctl(5</dev/nvmap>
+    285 ioctl(17<anon_inode:nvhost-57000000.gpu-fd17>
+    114 ioctl(3</dev/video0>
+     63 ioctl(13<anon_inode:nvhost-57000000.gpu-fd13>
+     57 ioctl(6</dev/nvhost-ctrl>
