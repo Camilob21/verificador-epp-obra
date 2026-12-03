@@ -57,7 +57,8 @@ Cámara USB ──► Jetson Nano ───────────────�
 |---|---|
 | **Informe completo (PDF)** | [`docs/informe.pdf`](docs/informe.pdf) |
 | **Matriz de verificación (Excel)** | [`docs/matriz_verificacion.xlsx`](docs/matriz_verificacion.xlsx) |
-| Descripción del sistema y arquitectura | [`docs/descripcion.md`](docs/descripcion.md) |
+| Descripción del sistema | [`docs/descripcion.md`](docs/descripcion.md) |
+| **Arquitectura y diagramas de interacción** | [`docs/arquitectura.md`](docs/arquitectura.md) |
 | Análisis de requerimientos | [`docs/requerimientos.md`](docs/requerimientos.md) |
 | Matriz de verificación | [`docs/matriz_verificacion.md`](docs/matriz_verificacion.md) |
 | Roles, actividades y aportes | [`docs/roles.md`](docs/roles.md) |

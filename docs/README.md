@@ -17,6 +17,7 @@
 
 | Documento | Contenido |
 |---|---|
+| [`arquitectura.md`](arquitectura.md) | **Arquitectura**: vistas física, lógica y de concurrencia, diagramas de interacción de la Jetson y del ESP32, máquinas de estados, escenarios de falla y decisiones de diseño |
 | [`protocolo_uart.md`](protocolo_uart.md) | Protocolo entre la Jetson y el ESP32: tramas, mensajes, tiempos y fail-safe |
 | [`licencias.md`](licencias.md) | Licencias del dataset, de Ultralytics y del código |
 | [`../modelo/README.md`](../modelo/README.md) | Dataset, entrenamiento y resultados del modelo |

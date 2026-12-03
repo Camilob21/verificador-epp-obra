@@ -22,6 +22,8 @@ El [manual de usuario](manual_usuario.md) explica la instalación, el significad
 
 ## Arquitectura
 
+> La arquitectura detallada, con diagramas de interacción, máquinas de estados y escenarios de falla, está en [`arquitectura.md`](arquitectura.md).
+
 La Jetson Nano ve y decide; el ESP32-C6 maneja el sensor y las luces y garantiza el estado seguro aunque la Jetson falle. Se comunican por UART con un protocolo propio. El latido viaja cada 200 ms; si falta 800 ms, el ESP32 pasa a rojo sin esperar a la Jetson.
 
 ```text
