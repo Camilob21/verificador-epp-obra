@@ -2,7 +2,7 @@
 
 41 pruebas: **38 pasan** y 3 no aplican. Incluye las pruebas de bring-up (V13–V19) y de factory reset (V20–V22).
 
-La hoja de cálculo [`matriz_verificacion.xlsx`](matriz_verificacion.xlsx) tiene además el procedimiento, la evidencia y la fecha de cada prueba. Las evidencias de Valgrind y strace están en [`../evidencias/`](../evidencias/). Cada prueba se relaciona con un requisito en [`requerimientos.md`](requerimientos.md).
+La hoja de cálculo [`matriz_verificacion.xlsx`](matriz_verificacion.xlsx) tiene además el procedimiento, la evidencia y la fecha de cada prueba. Las evidencias de Valgrind y strace están en [`../evidencias/`](../evidencias/), y el [video de demostración](https://drive.google.com/file/d/1UN6L1oW5h1z1YRvME4_Swf4qBZ7Dr5hf/view?usp=sharing) muestra el panel y el ciclo completo de acceso (V23–V25). Cada prueba se relaciona con un requisito en [`requerimientos.md`](requerimientos.md).
 
 **Tipos:** unitaria (una pieza de software aislada, en un PC), integración (el sistema o parte de él en el hardware real), aceptación (el criterio de uso o de desempeño).
 

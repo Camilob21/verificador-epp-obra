@@ -57,6 +57,7 @@ Cámara USB ──► Jetson Nano ───────────────�
 |---|---|
 | **Informe completo (PDF)** | [`docs/informe.pdf`](docs/informe.pdf) |
 | **Matriz de verificación (Excel)** | [`docs/matriz_verificacion.xlsx`](docs/matriz_verificacion.xlsx) |
+| **Video de demostración** | [Ver en Google Drive](https://drive.google.com/file/d/1UN6L1oW5h1z1YRvME4_Swf4qBZ7Dr5hf/view?usp=sharing): panel web y tres accesos (sin EPP, solo casco, con casco y chaleco) |
 | Descripción del sistema | [`docs/descripcion.md`](docs/descripcion.md) |
 | **Arquitectura y diagramas de interacción** | [`docs/arquitectura.md`](docs/arquitectura.md) |
 | Análisis de requerimientos | [`docs/requerimientos.md`](docs/requerimientos.md) |
